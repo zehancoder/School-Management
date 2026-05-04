@@ -17,19 +17,19 @@ const registerSchema = new mongoose.Schema(
     roll: {
       type: Number,
       required: [true, "roll is must be required"],
-      unique: [true, "Roll number is must be unique"]
+      unique: [true, "Roll number is must be unique"],
     },
     class: {
       type: String,
       required: [],
-      enum: [11, 12],
+      enum: ["11", "12"],
     },
     contact: {
       type: String,
     },
     profileImg: {
       type: String,
-      default: "/image/studentDefault.png",
+      default: "",
     },
     guardianContact: {
       type: String,

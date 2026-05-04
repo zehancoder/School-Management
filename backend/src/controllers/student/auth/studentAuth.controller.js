@@ -1,6 +1,7 @@
-import studentRegisterModel from "../../models/students/auth.model.js";
+import studentRegisterModel from "../../../models/students/auth/auth.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+// student register controller
 export const studentRegisterController = async (req, res) => {
   try {
     const {
@@ -84,7 +85,7 @@ export const studentLoginController = async (req, res) => {
   const studentObj = student.toObject();
   delete studentObj.password;
   // set cookie
-  res.cookie(token);
+  res.cookie("token", token);
   res.status(200).json({
     message: "Successfuly login as a student",
     success: true,
@@ -92,3 +93,6 @@ export const studentLoginController = async (req, res) => {
     token,
   });
 };
+
+// student get me api
+export const studentGetMeController = async (req, res) => {};
